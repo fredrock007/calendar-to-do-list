@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Robotics To‑Do — Monochrome (Mon 2 Feb 2026)</title>
+  <style>
+    :root{
+      /* Monochrome (single hue) */
+      --h: 215;
+      --ink: hsl(var(--h) 65% 18%);
+      --ink-2: hsl(var(--h) 55% 28%);
+      --muted: hsl(var(--h) 25% 40%);
+      --line: hsl(var(--h) 28% 85%);
+      --bg: hsl(var(--h) 50% 98%);
+      --card: hsl(var(--h) 45% 99%);
+      --chip: hsl(var(--h) 65% 92%);
+      --glow: hsl(var(--h) 70% 70% / .22);
+      --shadow: 0 18px 45px rgba(10, 25, 60, .12);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(900px 500px at 20% 10%, var(--glow), transparent 60%),
+        radial-gradient(700px 450px at 85% 20%, hsl(var(--h) 80% 75% / .16), transparent 55%),
+        linear-gradient(180deg, var(--bg), hsl(var(--h) 60% 96%));
+      color: var(--ink);
+      padding: 22px;
+    }
+
+    .wrap{ max-width: 1100px; margin: 0 auto; }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 18px 18px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, var(--card), hsl(var(--h) 55% 97%));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0 18px, hsl(var(--h) 40% 90% / .35) 18px 19px),
+        repeating-linear-gradient(0deg, transparent 0 18px, hsl(var(--h) 40% 90% / .25) 18px 19px);
+      mask: radial-gradient(closest-side at 30% 50%, rgba(0,0,0,.55), transparent 70%);
+      pointer-events:none;
+      opacity:.8;
+    }
+
+    .title{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 240px;
+      z-index:1;
+    }
+
+    .title h1{
+      margin:0;
+      font-size: clamp(18px, 2.6vw, 28px);
+      letter-spacing: .4px;
+    }
+
+    .title .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 6px 10px;
+      border: 1px solid hsl(var(--h) 45% 86%);
+      background: var(--chip);
+      border-radius: 999px;
+      color: var(--ink-2);
+    }
+
+    .btns{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      z-index:1;
+    }
+
+    button{
+      appearance:none;
+      border:1px solid hsl(var(--h) 45% 82%);
+      background: linear-gradient(180deg, hsl(var(--h) 55% 99%), hsl(var(--h) 55% 95%));
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-weight: 650;
+      cursor:pointer;
+      box-shadow: 0 10px 24px rgba(10, 25, 60, .10);
+      transition: transform .08s ease, box-shadow .08s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    button:active{ transform: translateY(1px); box-shadow: 0 7px 18px rgba(10,25,60,.10); }
+
+    .grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 920px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .card-h{
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      background: linear-gradient(180deg, hsl(var(--h) 55% 99%), hsl(var(--h) 55% 97%));
+    }
+
+    .card-h h2{
+      margin:0;
+      font-size: 16px;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .card-b{ padding: 14px 16px 16px; }
+
+    /* To‑do list */
+    .todo{
+      list-style:none;
+      padding:0;
+      margin:0;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .todo li{
+      border:1px solid hsl(var(--h) 35% 88%);
+      background: linear-gradient(180deg, hsl(var(--h) 40% 99%), hsl(var(--h) 40% 97%));
+      border-radius: 16px;
+      padding: 12px 12px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .todo li::before{
+      content:"";
+      position:absolute;
+      left:-10px;
+      top:10px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, hsl(var(--h) 70% 70% / .22), transparent 60%);
+      transform: rotate(18deg);
+    }
+
+    .tick{
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid hsl(var(--h) 55% 40%);
+      background: hsl(var(--h) 65% 96%);
+      box-shadow: inset 0 0 0 2px hsl(var(--h) 55% 90%);
+      margin-top: 1px;
+      display:grid;
+      place-items:center;
+    }
+
+    .tick svg{ width: 14px; height: 14px; opacity:0; }
+
+    .todo li.done .tick{
+      background: hsl(var(--h) 55% 28%);
+      border-color: hsl(var(--h) 55% 28%);
+    }
+    .todo li.done .tick svg{ opacity:1; }
+    .todo li.done .txt{ color: hsl(var(--h) 18% 45%); text-decoration: line-through; }
+
+    .txt{ z-index:1; }
+    .txt .main{ font-weight: 750; margin-bottom: 2px; }
+    .txt .sub{ font-size: 13px; color: var(--muted); line-height: 1.35; }
+
+    .hint{
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    /* Calendar */
+    .cal{
+      display:grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .dow{
+      font-size: 12px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align:center;
+      padding: 6px 0;
+      border:1px solid transparent;
+    }
+
+    .day{
+      border: 1px solid hsl(var(--h) 35% 88%);
+      background: linear-gradient(180deg, hsl(var(--h) 45% 99%), hsl(var(--h) 45% 97%));
+      border-radius: 16px;
+      min-height: 72px;
+      padding: 10px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+
+    .day .num{
+      font-weight: 850;
+      width: 28px;
+      height: 28px;
+      display:grid;
+      place-items:center;
+      border-radius: 10px;
+      border: 1px solid hsl(var(--h) 40% 86%);
+      background: hsl(var(--h) 65% 96%);
+      color: var(--ink-2);
+    }
+
+    .day.monday{
+      outline: 3px solid hsl(var(--h) 70% 55% / .35);
+      box-shadow: 0 16px 36px rgba(10,25,60,.10);
+    }
+
+    .tag{
+      margin-top:auto;
+      font-size: 11px;
+      color: hsl(var(--h) 40% 34%);
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid hsl(var(--h) 40% 86%);
+      background: hsl(var(--h) 65% 94%);
+      width: fit-content;
+    }
+
+    .svg-badge{ width: 160px; height:auto; z-index:1; }
+
+    .footer{
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    /* Print */
+    @page{ size: A4; margin: 10mm; }
+    @media print{
+      body{ padding:0; background:white; }
+      .wrap{ max-width: none; }
+      header{ box-shadow:none; border-radius:0; }
+      .grid{ grid-template-columns: 1fr; gap: 12px; }
+      .btns{ display:none; }
+      button{ display:none; }
+      .card{ box-shadow:none; }
+      .footer{ display:none; }
+    }
+header{ box-shadow:none; border-radius:0; }
+  .wrap{ max-width:210mm; }
+  .grid{ grid-template-columns: 1fr; }
+  #calendarCard{ page-break-before: always; }
+  button{ display:none; }
+  .card{ box-shadow:none; }
+  .footer{ display:none; }
+}
+      header{ box-shadow:none; border-radius:0; }
+      .grid{ grid-template-columns: 1.25fr .85fr; }
+      button{ display:none; }
+      .card{ box-shadow:none; }
+      .footer{ display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>Robotics Mission Control — To‑Do</h1>
+        <div class="meta">
+          <span class="chip" title="Date">
+            <span aria-hidden="true">📅</span>
+            <span><strong>Monday</strong> • 2 Feb 2026</span>
+          </span>
+          <span class="chip" title="Theme">
+            <span aria-hidden="true">🤖</span>
+            <span>Monochrome Vector Theme</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Funky monochrome robot/circuit SVG badge -->
+      <svg class="svg-badge" viewBox="0 0 520 220" role="img" aria-label="Robotics badge">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="hsl(215 65% 22%)"/>
+            <stop offset="1" stop-color="hsl(215 55% 35%)"/>
+          </linearGradient>
+          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" />
+          </filter>
+        </defs>
+
+        <!-- Circuit lines -->
+        <g fill="none" stroke="hsl(215 55% 30% / .65)" stroke-width="6" stroke-linecap="round">
+          <path d="M40 60 H170"/>
+          <path d="M120 60 V28 H238"/>
+          <path d="M320 38 H460 V88"/>
+          <path d="M460 120 V178 H350"/>
+          <path d="M60 160 H150 V120"/>
+          <path d="M200 180 H300"/>
+        </g>
+        <g fill="hsl(215 65% 22%)" opacity=".9">
+          <circle cx="170" cy="60" r="10"/>
+          <circle cx="238" cy="28" r="10"/>
+          <circle cx="320" cy="38" r="10"/>
+          <circle cx="460" cy="120" r="10"/>
+          <circle cx="150" cy="160" r="10"/>
+          <circle cx="300" cy="180" r="10"/>
+        </g>
+
+        <!-- Robot head -->
+        <g transform="translate(195 55)">
+          <rect x="0" y="0" rx="28" ry="28" width="130" height="110" fill="url(#g)" />
+          <rect x="16" y="18" rx="18" ry="18" width="98" height="58" fill="hsl(215 55% 92%)" opacity=".95"/>
+          <circle cx="45" cy="48" r="10" fill="hsl(215 65% 22%)"/>
+          <circle cx="85" cy="48" r="10" fill="hsl(215 65% 22%)"/>
+          <path d="M42 72 Q65 88 88 72" fill="none" stroke="hsl(215 65% 22%)" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- antenna -->
+          <path d="M65 -18 V0" stroke="hsl(215 65% 22%)" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="65" cy="-24" r="10" fill="hsl(215 65% 22%)"/>
+        </g>
+
+        <!-- Glow shadow bubble -->
+        <ellipse cx="260" cy="185" rx="120" ry="18" fill="hsl(215 70% 70% / .20)" filter="url(#soft)" />
+      </svg>
+
+      <div class="btns">
+        <button id="btnTodoA4">
+          <span aria-hidden="true">🧾</span>
+          <span>Download To‑Do (A4 SVG)</span>
+        </button>
+        <button id="btnCalA4">
+          <span aria-hidden="true">🗓️</span>
+          <span>Download Calendar (A4 SVG)</span>
+        </button>
+        <button id="btnPrint">
+          <span aria-hidden="true">🖨️</span>
+          <span>Print (A4)</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card" id="todoCard">
+        <div class="card-h">
+          <h2>
+            <span aria-hidden="true">🧠</span>
+            <span>Monday Tasks</span>
+          </h2>
+          <span class="chip" title="Tip">Click a task to toggle done ✅</span>
+        </div>
+        <div class="card-b">
+          <ul class="todo" id="todo">
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Laminate certificates</div>
+                <div class="sub">Get them sealed and ready to hand out.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Plan lessons (Sphero focus)</div>
+                <div class="sub">Lesson goal: move the Sphero ball within a screen / square boundary.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Mini‑PAT push (Technology Grade 7)</div>
+                <div class="sub">Send the planned days + drive progress so learners complete the Mini‑PAT.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Source a metal engraver + email inquiry</div>
+                <div class="sub">Find options and send a clear request for pricing/availability.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Practice with the school’s 3D printers</div>
+                <div class="sub">Check basics: load filament, level/auto‑level, start a sample print, stop safely.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Clean up classroom corner (baskets)</div>
+                <div class="sub">Reset the area so tools/resources are easy to access and store.</div>
+              </div>
+            </li>
+
+            <li>
+              <div class="tick" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path fill="white" d="M9.0 16.2 4.8 12 3.4 13.4 9 19 21 7 19.6 5.6z"/></svg>
+              </div>
+              <div class="txt">
+                <div class="main">Mini‑PAT materials prep</div>
+                <div class="sub">Decide what learners need + source/pack materials for Technology Mini‑PAT.</div>
+              </div>
+            </li>
+          </ul>
+
+          <div class="hint">
+            <span aria-hidden="true">🧩</span>
+            <span>Tip: Click any task card to mark it done. Use the download button to save/print the page.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="calendarCard">
+        <div class="card-h">
+          <h2>
+            <span aria-hidden="true">🗓️</span>
+            <span>February 2026</span>
+          </h2>
+          <span class="chip">Mon 2 highlighted</span>
+        </div>
+        <div class="card-b">
+          <div class="cal" id="cal"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">Print-ready layout • Monochrome robotics vector theme • February 2026 calendar included</div>
+  </div>
+
+  <script>
+    // ----- Interactive to-do toggles -----
+    document.querySelectorAll('#todo li').forEach(li => {
+      li.addEventListener('click', () => li.classList.toggle('done'));
+    });
+
+    // ----- Calendar generator (February 2026) -----
+    // We show Monday-first in the grid.
+    const month = 1; // Feb (0-based)
+    const year = 2026;
+
+    const cal = document.getElementById('cal');
+    const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+    // header
+    dows.forEach(d => {
+      const el = document.createElement('div');
+      el.className = 'dow';
+      el.textContent = d;
+      cal.appendChild(el);
+    });
+
+    const first = new Date(year, month, 1);
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    // JS: Sunday=0...Saturday=6. We want Monday=0...Sunday=6
+    const jsDow = first.getDay();
+    const mondayIndex = (jsDow + 6) % 7;
+
+    // blanks
+    for(let i=0;i<mondayIndex;i++){
+      const blank = document.createElement('div');
+      blank.className = 'day';
+      blank.style.opacity = '0.35';
+      blank.style.filter = 'grayscale(1)';
+      blank.innerHTML = '<div class="num" style="opacity:.0">0</div>';
+      cal.appendChild(blank);
+    }
+
+    // days
+    for(let day=1; day<=daysInMonth; day++){
+      const cell = document.createElement('div');
+      cell.className = 'day';
+
+      // highlight Mon 2 Feb 2026
+      if(day === 2) cell.classList.add('monday');
+
+      const num = document.createElement('div');
+      num.className = 'num';
+      num.textContent = day;
+
+      const tag = document.createElement('div');
+      tag.className = 'tag';
+      if(day === 2) tag.textContent = 'Mission Day';
+      else if(day === 1) tag.textContent = 'Start';
+      else tag.textContent = '—';
+
+      cell.appendChild(num);
+      cell.appendChild(tag);
+      cal.appendChild(cell);
+    }
+
+    // ----- Downloads -----
+    function downloadBlob(filename, blob){
+      const a = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 800);
+    }
+
+    // Print
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    // Download A4 To‑Do as SVG
+    document.getElementById('btnTodoA4').addEventListener('click', () => {
+      const svg = buildTodoA4SVG({
+        hue: 215,
+        title: 'Robotics Mission Control — To‑Do',
+        dateLine: 'Monday • 2 Feb 2026',
+        tasks: [
+          {t:'Laminate certificates', s:'Get them sealed and ready to hand out.'},
+          {t:'Plan lessons (Sphero focus)', s:'Goal: move the Sphero ball within a screen / square boundary.'},
+          {t:'Mini‑PAT push (Technology Grade 7)', s:'Send planned days + drive progress so learners complete the Mini‑PAT.'},
+          {t:'Source a metal engraver + email inquiry', s:'Find options and send a clear request for pricing/availability.'},
+          {t:'Practice with the school’s 3D printers', s:'Load filament, level/auto‑level, start a sample print, stop safely.'},
+          {t:'Clean up classroom corner (baskets)', s:'Reset the area so tools/resources are easy to access and store.'},
+          {t:'Mini‑PAT materials prep', s:'Decide what learners need + source/pack materials for Mini‑PAT.'}
+        ]
+      });
+      downloadBlob('Robotics_ToDo_A4_02_Feb_2026.svg', new Blob([svg], {type:'image/svg+xml'}));
+    });
+
+    // Download A4 Calendar as SVG
+    document.getElementById('btnCalA4').addEventListener('click', () => {
+      const svg = buildCalendarA4SVG(2026, 2, { hue: 215, highlightDay: 2 });
+      downloadBlob('Calendar_February_2026_A4.svg', new Blob([svg], {type:'image/svg+xml'}));
+    });
+
+    // ---------- A4 SVG builders (vector, print-friendly) ----------
+    function buildTodoA4SVG({hue, title, dateLine, tasks}){
+      // A4 portrait in mm units (true A4 size)
+      const W = 210, H = 297;
+      const pad = 12;
+      const cardR = 8;
+
+      const ink = `hsl(${hue} 65% 18%)`;
+      const ink2 = `hsl(${hue} 55% 28%)`;
+      const muted = `hsl(${hue} 25% 40%)`;
+      const line = `hsl(${hue} 28% 85%)`;
+      const bg1 = `hsl(${hue} 50% 98%)`;
+      const bg2 = `hsl(${hue} 60% 96%)`;
+      const chip = `hsl(${hue} 65% 92%)`;
+      const soft = `hsl(${hue} 70% 70% / .22)`;
+      const pane = `hsl(${hue} 45% 99%)`;
+
+      const safeX = pad, safeY = pad, safeW = W - pad*2, safeH = H - pad*2;
+
+      // layout
+      const headerH = 62;
+      const listTop = safeY + headerH + 8;
+      const rowH = 25.5;
+      const rowGap = 3.2;
+      const maxRows = Math.min(tasks.length, 8);
+
+      // helper: escape
+      const esc = (s='') => (s+'')
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;');
+
+      let s = '';
+      s += `<?xml version="1.0" encoding="UTF-8"?>
+`;
+      s += `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 ${W} ${H}">
+`;
+      s += `<defs>
+`;
+      s += `  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+`;
+      s += `    <stop offset="0" stop-color="${bg1}"/>
+`;
+      s += `    <stop offset="1" stop-color="${bg2}"/>
+`;
+      s += `  </linearGradient>
+`;
+      s += `  <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1">
+`;
+      s += `    <stop offset="0" stop-color="${pane}"/>
+`;
+      s += `    <stop offset="1" stop-color="hsl(${hue} 55% 97%)"/>
+`;
+      s += `  </linearGradient>
+`;
+      s += `  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+`;
+      s += `    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(10,25,60,.14)"/>
+`;
+      s += `  </filter>
+`;
+      s += `  <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+`;
+      s += `    <path d="M8 0H0V8" fill="none" stroke="hsl(${hue} 40% 90% / .55)" stroke-width="0.6"/>
+`;
+      s += `  </pattern>
+`;
+      s += `</defs>
+`;
+
+      // background
+      s += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#bg)"/>
+`;
+      // subtle grid mask
+      s += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#grid)" opacity=".35"/>
+`;
+
+      // big panel
+      s += `<rect x="${safeX}" y="${safeY}" width="${safeW}" height="${safeH}" rx="${cardR}" fill="${pane}" stroke="${line}" filter="url(#shadow)"/>
+`;
+
+      // corner vector graphics: gears + circuits
+      s += circuitCornerSVG(safeX+3, safeY+3, hue, 'tl');
+      s += circuitCornerSVG(safeX+safeW-40, safeY+safeH-40, hue, 'br');
+      s += gearsSVG(safeX+safeW-54, safeY+10, hue);
+      s += spheroOrbitSVG(safeX+12, safeY+safeH-56, hue);
+
+      // header band
+      s += `<rect x="${safeX+6}" y="${safeY+6}" width="${safeW-12}" height="${headerH}" rx="${cardR}" fill="url(#panel)" stroke="${line}"/>
+`;
+
+      // robot badge (bigger for print)
+      s += robotBadgeSVG(safeX+safeW-70, safeY+14, hue);
+
+      // title/date chips
+      s += `<text x="${safeX+14}" y="${safeY+28}" font-family="ui-sans-serif,system-ui" font-size="9.2" font-weight="850" fill="${ink}">${esc(title)}</text>
+`;
+      s += `<text x="${safeX+14}" y="${safeY+40}" font-family="ui-sans-serif,system-ui" font-size="5.2" font-weight="700" fill="${muted}">Monochrome vector • Print A4</text>
+`;
+
+      // date chip
+      const chipX = safeX+14, chipY = safeY+46;
+      s += `<rect x="${chipX}" y="${chipY}" width="66" height="10" rx="5" fill="${chip}" stroke="hsl(${hue} 45% 86%)"/>
+`;
+      s += `<text x="${chipX+4}" y="${chipY+6.7}" font-family="ui-sans-serif,system-ui" font-size="4.6" font-weight="800" fill="${ink2}" dominant-baseline="middle">📅 ${esc(dateLine)}</text>
+`;
+
+      // list title
+      s += `<text x="${safeX+14}" y="${listTop-4}" font-family="ui-sans-serif,system-ui" font-size="6.4" font-weight="850" fill="${ink2}">TASKS</text>
+`;
+
+      // rows
+      const listX = safeX+10;
+      const listW = safeW-20;
+
+      for(let i=0;i<maxRows;i++){
+        const y = listTop + i*(rowH+rowGap);
+        const t = tasks[i];
+
+        // row card
+        s += `<rect x="${listX}" y="${y}" width="${listW}" height="${rowH}" rx="7" fill="hsl(${hue} 40% 99%)" stroke="hsl(${hue} 35% 88%)"/>
+`;
+        // glow bubble
+        s += `<circle cx="${listX+10}" cy="${y+8}" r="10" fill="${soft}"/>
+`;
+
+        // checkbox (empty)
+        const bx = listX+6.8, by = y+6.8;
+        s += `<rect x="${bx}" y="${by}" width="11" height="11" rx="2.7" fill="hsl(${hue} 65% 96%)" stroke="hsl(${hue} 55% 40%)" stroke-width="0.9"/>
+`;
+        // micro-circuit icon
+        s += microCircuitIconSVG(bx+14.5, by+1.2, hue);
+
+        // text
+        s += `<text x="${listX+38}" y="${y+10.5}" font-family="ui-sans-serif,system-ui" font-size="5.6" font-weight="850" fill="${ink}">${esc(t.t)}</text>
+`;
+        s += `<text x="${listX+38}" y="${y+18.5}" font-family="ui-sans-serif,system-ui" font-size="4.2" font-weight="650" fill="${muted}">${esc(t.s)}</text>
+`;
+      }
+
+      // footer note + signature line
+      const footY = safeY + safeH - 18;
+      s += `<text x="${safeX+14}" y="${footY}" font-family="ui-sans-serif,system-ui" font-size="4.2" font-weight="700" fill="${muted}">Tip: tick boxes after completing. Keep this sheet visible during class.</text>
+`;
+      s += `<line x1="${safeX+14}" y1="${footY+8}" x2="${safeX+120}" y2="${footY+8}" stroke="${line}" stroke-width="0.8"/>
+`;
+      s += `<text x="${safeX+14}" y="${footY+14}" font-family="ui-sans-serif,system-ui" font-size="4.0" font-weight="800" fill="${ink2}">Notes</text>
+`;
+
+      s += `</svg>`;
+      return s;
+
+      // --- embedded mini SVG helpers ---
+      function robotBadgeSVG(x, y, hue){
+        const ink = `hsl(${hue} 65% 18%)`;
+        const g1 = `hsl(${hue} 65% 22%)`;
+        const g2 = `hsl(${hue} 55% 35%)`;
+        const face = `hsl(${hue} 55% 92%)`;
+        let r='';
+        r += `<g transform="translate(${x} ${y})">`;
+        r += `<path d="M6 34c18-30 58-30 76 0" fill="none" stroke="hsl(${hue} 55% 30% / .65)" stroke-width="2.2" stroke-linecap="round"/>`;
+        r += `<circle cx="41" cy="4" r="3.2" fill="${ink}"/>`;
+        r += `<path d="M41 8v10" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`;
+        r += `<rect x="14" y="14" width="54" height="44" rx="10" fill="url(#todoGrad)"/>`;
+        r += `</g>`;
+        // define gradient once (safe)
+        r += `<defs><linearGradient id="todoGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${g1}"/><stop offset="1" stop-color="${g2}"/></linearGradient></defs>`;
+        // actual head on top of defs (avoid id collisions by placing defs before usage)
+        // NOTE: since defs inserted, head rectangle used; now add face + eyes + smile
+        r += `<g transform="translate(${x} ${y})">`;
+        r += `<rect x="14" y="14" width="54" height="44" rx="10" fill="url(#todoGrad)"/>`;
+        r += `<rect x="20" y="20" width="42" height="22" rx="7" fill="${face}" opacity=".95"/>`;
+        r += `<circle cx="34" cy="31" r="3" fill="${ink}"/>`;
+        r += `<circle cx="48" cy="31" r="3" fill="${ink}"/>`;
+        r += `<path d="M33 40q8 6 16 0" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>`;
+        r += `</g>`;
+        return r;
+      }
+
+      function microCircuitIconSVG(x,y,hue){
+        const st = `hsl(${hue} 55% 30% / .7)`;
+        const dot = `hsl(${hue} 65% 22%)`;
+        let c='';
+        c += `<g transform="translate(${x} ${y})" fill="none" stroke="${st}" stroke-width="0.9" stroke-linecap="round">`;
+        c += `<path d="M0 6h9"/>`;
+        c += `<path d="M5 6V0h10"/>`;
+        c += `<path d="M18 1h8v10"/>`;
+        c += `</g>`;
+        c += `<g transform="translate(${x} ${y})" fill="${dot}" opacity=".9">`;
+        c += `<circle cx="9" cy="6" r="1.3"/>`;
+        c += `<circle cx="15" cy="0" r="1.3"/>`;
+        c += `<circle cx="26" cy="11" r="1.3"/>`;
+        c += `</g>`;
+        return c;
+      }
+
+      function gearsSVG(x,y,hue){
+        const st = `hsl(${hue} 55% 30% / .55)`;
+        const fill = `hsl(${hue} 65% 92%)`;
+        const ink = `hsl(${hue} 65% 18%)`;
+        let g='';
+        g += `<g transform="translate(${x} ${y})" opacity=".95">`;
+        // big gear
+        g += `<g transform="translate(18 18)">`;
+        g += gearPath(0,0,12,6);
+        g += `<circle cx="0" cy="0" r="4" fill="${fill}" stroke="${st}" stroke-width="0.7"/>`;
+        g += `</g>`;
+        // small gear
+        g += `<g transform="translate(40 34)">`;
+        g += gearPath(0,0,8,5);
+        g += `<circle cx="0" cy="0" r="2.8" fill="${fill}" stroke="${st}" stroke-width="0.7"/>`;
+        g += `</g>`;
+        // connector
+        g += `<path d="M18 18L40 34" stroke="${ink}" stroke-width="0.8" opacity=".45"/>`;
+        g += `</g>`;
+        return g;
+
+        function gearPath(cx,cy,r,tooth){
+          // simple gear using circles + teeth (vector-y)
+          let p='';
+          const teeth = 12;
+          const outer = r + 2.2;
+          const inner = r - 2.2;
+          for(let i=0;i<teeth;i++){
+            const a = (Math.PI*2*i)/teeth;
+            const x1 = cx + Math.cos(a)*inner;
+            const y1 = cy + Math.sin(a)*inner;
+            const x2 = cx + Math.cos(a)*outer;
+            const y2 = cy + Math.sin(a)*outer;
+            p += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="${st}" stroke-width="${tooth}" stroke-linecap="round" opacity=".18"/>`;
+          }
+          p += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${st}" stroke-width="1.2"/>`;
+          return p;
+        }
+      }
+
+      function spheroOrbitSVG(x,y,hue){
+        const st = `hsl(${hue} 55% 30% / .55)`;
+        const dot = `hsl(${hue} 65% 22%)`;
+        const soft = `hsl(${hue} 70% 70% / .22)`;
+        let o='';
+        o += `<g transform="translate(${x} ${y})" opacity=".95">`;
+        o += `<ellipse cx="26" cy="26" rx="24" ry="10" fill="none" stroke="${st}" stroke-width="1.1"/>`;
+        o += `<ellipse cx="26" cy="26" rx="10" ry="24" fill="none" stroke="${st}" stroke-width="1.1"/>`;
+        o += `<circle cx="26" cy="26" r="9" fill="hsl(${hue} 65% 96%)" stroke="${st}" stroke-width="1.1"/>`;
+        o += `<circle cx="40" cy="22" r="4.5" fill="${soft}"/>`;
+        o += `<circle cx="40" cy="22" r="2.4" fill="${dot}"/>`;
+        o += `</g>`;
+        return o;
+      }
+
+      function circuitCornerSVG(x,y,hue,corner){
+        const st = `hsl(${hue} 55% 30% / .55)`;
+        const dot = `hsl(${hue} 65% 22%)`;
+        let c='';
+        const rot = corner==='br' ? 180 : 0;
+        c += `<g transform="translate(${x} ${y}) rotate(${rot} 20 20)">`;
+        c += `<path d="M2 14h20M12 14V2h26" fill="none" stroke="${st}" stroke-width="1.2" stroke-linecap="round"/>`;
+        c += `<path d="M38 2h10v20" fill="none" stroke="${st}" stroke-width="1.2" stroke-linecap="round"/>`;
+        c += `<circle cx="22" cy="14" r="2" fill="${dot}" opacity=".85"/>`;
+        c += `<circle cx="38" cy="2" r="2" fill="${dot}" opacity=".85"/>`;
+        c += `<circle cx="48" cy="22" r="2" fill="${dot}" opacity=".85"/>`;
+        c += `</g>`;
+        return c;
+      }
+    }
+
+    function buildCalendarA4SVG(y, mHuman, {hue=215, highlightDay=2}={}){
+      const W = 210, H = 297;
+      const pad = 12;
+
+      const ink = `hsl(${hue} 65% 18%)`;
+      const ink2 = `hsl(${hue} 55% 28%)`;
+      const muted = `hsl(${hue} 25% 40%)`;
+      const line = `hsl(${hue} 28% 85%)`;
+      const fill = `hsl(${hue} 45% 99%)`;
+      const bg1 = `hsl(${hue} 50% 98%)`;
+      const bg2 = `hsl(${hue} 60% 96%)`;
+      const soft = `hsl(${hue} 70% 70% / .22)`;
+
+      const monthIndex = mHuman - 1;
+      const first = new Date(y, monthIndex, 1);
+      const daysInMonth = new Date(y, monthIndex + 1, 0).getDate();
+      const jsDow = first.getDay();
+      const start = (jsDow + 6) % 7; // Monday=0
+
+      const dows = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const monthName = new Date(y, monthIndex, 1).toLocaleString('en-US', {month:'long'});
+
+      // layout
+      const safeX = pad, safeY = pad, safeW = W - pad*2, safeH = H - pad*2;
+      const headerH = 46;
+      const dowH = 10;
+      const gridTop = safeY + headerH + 10 + dowH;
+      const cols = 7;
+      const rows = 6;
+      const gap = 2.2;
+      const cellW = (safeW - gap*(cols-1)) / cols;
+      const cellH = (safeH - (headerH + 10 + dowH) - gap*(rows-1) - 10) / rows;
+
+      const esc = (s='') => (s+'')
+        .replaceAll('&','&amp;')
+        .replaceAll('<','&lt;')
+        .replaceAll('>','&gt;')
+        .replaceAll('"','&quot;');
+
+      let s = '';
+      s += `<?xml version="1.0" encoding="UTF-8"?>
+`;
+      s += `<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 ${W} ${H}">
+`;
+      s += `<defs>
+`;
+      s += `  <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+`;
+      s += `    <stop offset="0" stop-color="${bg1}"/>
+`;
+      s += `    <stop offset="1" stop-color="${bg2}"/>
+`;
+      s += `  </linearGradient>
+`;
+      s += `  <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
+`;
+      s += `    <path d="M8 0H0V8" fill="none" stroke="hsl(${hue} 40% 90% / .55)" stroke-width="0.6"/>
+`;
+      s += `  </pattern>
+`;
+      s += `  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+`;
+      s += `    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="rgba(10,25,60,.14)"/>
+`;
+      s += `  </filter>
+`;
+      s += `</defs>
+`;
+
+      s += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#bg)"/>
+`;
+      s += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#grid)" opacity=".35"/>
+`;
+
+      // panel
+      s += `<rect x="${safeX}" y="${safeY}" width="${safeW}" height="${safeH}" rx="8" fill="${fill}" stroke="${line}" filter="url(#shadow)"/>
+`;
+
+      // extra vectors: circuits + gears in corners
+      s += `<g opacity=".95">
+`;
+      s += `<path d="M${safeX+8} ${safeY+26}H${safeX+45}M${safeX+26} ${safeY+26}V${safeY+10}H${safeX+70}" fill="none" stroke="hsl(${hue} 55% 30% / .55)" stroke-width="1.2" stroke-linecap="round"/>
+`;
+      s += `<circle cx="${safeX+45}" cy="${safeY+26}" r="2" fill="hsl(${hue} 65% 22%)" opacity=".85"/>
+`;
+      s += `<path d="M${safeX+safeW-70} ${safeY+safeH-22}H${safeX+safeW-18}V${safeY+safeH-54}" fill="none" stroke="hsl(${hue} 55% 30% / .55)" stroke-width="1.2" stroke-linecap="round"/>
+`;
+      s += `<circle cx="${safeX+safeW-18}" cy="${safeY+safeH-54}" r="2" fill="hsl(${hue} 65% 22%)" opacity=".85"/>
+`;
+      s += `</g>
+`;
+
+      // header
+      s += `<text x="${safeX+12}" y="${safeY+20}" font-family="ui-sans-serif,system-ui" font-size="11" font-weight="900" fill="${ink}">${esc(monthName)} ${y}</text>
+`;
+      s += `<text x="${safeX+12}" y="${safeY+31}" font-family="ui-sans-serif,system-ui" font-size="5.2" font-weight="700" fill="${muted}">A4 print • Monday-first • Monochrome vector</text>
+`;
+
+      // small robot badge
+      s += `<g transform="translate(${safeX+safeW-54} ${safeY+10})">
+`;
+      s += `<rect x="0" y="6" width="42" height="32" rx="8" fill="hsl(${hue} 65% 22%)"/>
+`;
+      s += `<rect x="6" y="12" width="30" height="16" rx="6" fill="hsl(${hue} 55% 92%)" opacity=".95"/>
+`;
+      s += `<circle cx="16" cy="20" r="2.6" fill="${ink}"/>
+`;
+      s += `<circle cx="26" cy="20" r="2.6" fill="${ink}"/>
+`;
+      s += `<path d="M15 28q6 4 12 0" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round"/>
+`;
+      s += `<path d="M21 0v6" stroke="${ink}" stroke-width="2" stroke-linecap="round"/>
+`;
+      s += `<circle cx="21" cy="0" r="2.4" fill="${ink}"/>
+`;
+      s += `</g>
+`;
+
+      // DOW row
+      for(let c=0;c<cols;c++){
+        const x = safeX + c*(cellW+gap);
+        s += `<text x="${x + cellW/2}" y="${safeY+headerH+8}" text-anchor="middle" font-family="ui-sans-serif,system-ui" font-size="4.6" font-weight="850" fill="${ink2}" letter-spacing="1.2">${dows[c].toUpperCase()}</text>
+`;
+      }
+
+      // cells
+      let day = 1;
+      for(let r=0;r<rows;r++){
+        for(let c=0;c<cols;c++){
+          const idx = r*cols + c;
+          const x = safeX + c*(cellW+gap);
+          const y0 = gridTop + r*(cellH+gap);
+
+          const isBlank = idx < start || day > daysInMonth;
+          const isHighlight = (!isBlank && day === highlightDay);
+
+          s += `<rect x="${x}" y="${y0}" width="${cellW}" height="${cellH}" rx="6" fill="hsl(${hue} 45% 99%)" stroke="hsl(${hue} 35% 88%)" opacity="${isBlank ? 0.45 : 1}"/>
+`;
+
+          if(isHighlight){
+            s += `<rect x="${x-0.6}" y="${y0-0.6}" width="${cellW+1.2}" height="${cellH+1.2}" rx="6" fill="none" stroke="${soft}" stroke-width="3"/>
+`;
+            s += `<circle cx="${x+cellW-8}" cy="${y0+8}" r="5" fill="${soft}"/>
+`;
+          }
+
+          if(!isBlank){
+            // number pill
+            s += `<rect x="${x+3.2}" y="${y0+3.2}" width="11" height="11" rx="3.5" fill="hsl(${hue} 65% 96%)" stroke="hsl(${hue} 40% 86%)"/>
+`;
+            s += `<text x="${x+8.7}" y="${y0+9}" text-anchor="middle" font-family="ui-sans-serif,system-ui" font-size="5" font-weight="900" fill="${ink2}" dominant-baseline="middle">${day}</text>
+`;
+
+            // extra vector detail in highlighted day
+            if(isHighlight){
+              // tiny circuit + mission label
+              s += `<path d="M${x+18} ${y0+10}h14M${x+25} ${y0+10}v-6h10" fill="none" stroke="hsl(${hue} 55% 30% / .6)" stroke-width="1" stroke-linecap="round"/>
+`;
+              s += `<circle cx="${x+32}" cy="${y0+4}" r="1.7" fill="hsl(${hue} 65% 22%)" opacity=".85"/>
+`;
+              s += `<rect x="${x+3.2}" y="${y0+cellH-10.5}" width="${Math.min(cellW-6.4, 26)}" height="7" rx="3.5" fill="hsl(${hue} 65% 94%)" stroke="hsl(${hue} 40% 86%)"/>
+`;
+              s += `<text x="${x+3.2 + Math.min(cellW-6.4, 26)/2}" y="${y0+cellH-7}" text-anchor="middle" font-family="ui-sans-serif,system-ui" font-size="3.2" font-weight="900" fill="hsl(${hue} 40% 34%)" dominant-baseline="middle">MISSION</text>
+`;
+            }
+
+            day++;
+          }
+        }
+      }
+
+      // footer
+      s += `<text x="${safeX+12}" y="${safeY+safeH-6}" font-family="ui-sans-serif,system-ui" font-size="4.2" font-weight="750" fill="${muted}">Generated for Robotics Mission Control • ${esc(monthName)} ${y}</text>
+`;
+
+      s += `</svg>`;
+      return s;
+    }
+  </script>
+</body>
+</html>
