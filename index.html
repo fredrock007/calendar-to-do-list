@@ -295,25 +295,14 @@
     @page{ size: A4; margin: 10mm; }
     @media print{
       body{ padding:0; background:white; }
-      .wrap{ max-width: none; }
+      .wrap{ max-width:210mm; }
       header{ box-shadow:none; border-radius:0; }
+      /* Print as two A4 pages */
       .grid{ grid-template-columns: 1fr; gap: 12px; }
-      .btns{ display:none; }
-      button{ display:none; }
-      .card{ box-shadow:none; }
-      .footer{ display:none; }
-    }
-header{ box-shadow:none; border-radius:0; }
-  .wrap{ max-width:210mm; }
-  .grid{ grid-template-columns: 1fr; }
-  #calendarCard{ page-break-before: always; }
-  button{ display:none; }
-  .card{ box-shadow:none; }
-  .footer{ display:none; }
-}
-      header{ box-shadow:none; border-radius:0; }
-      .grid{ grid-template-columns: 1.25fr .85fr; }
-      button{ display:none; }
+      #calendarCard{ page-break-before: always; }
+      /* Hide UI controls */
+      .btns{ display:none !important; }
+      button{ display:none !important; }
       .card{ box-shadow:none; }
       .footer{ display:none; }
     }
